@@ -21,5 +21,129 @@
   <div id="offline-banner" class="offline-banner" hidden>You are offline.</div>
   <div id="app"></div>
   <div id="toast-container" class="toast-container"></div>
+
+  <!-- Auth screen -->
+  <template id="tpl-auth">
+    <div class="auth-screen">
+      <div class="auth-card">
+        <div class="auth-logo">DUO//LINK</div>
+        <div class="auth-tagline">Two people. One space.</div>
+        <div class="auth-error" id="auth-error"></div>
+        <form id="login-form">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input id="password" type="password" autocomplete="current-password" required />
+              <button type="button" class="toggle-pw" id="toggle-pw" aria-label="Toggle password visibility">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="login-btn">Sign in</button>
+        </form>
+        <div class="auth-footer">
+          <button class="link-btn" id="forgot-btn">Forgot password?</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Forgot password modal -->
+  <template id="tpl-forgot">
+    <div class="modal-backdrop" id="forgot-backdrop">
+      <div class="modal">
+        <h3>Reset password</h3>
+        <div class="field">
+          <label for="reset-email">Email</label>
+          <input id="reset-email" type="email" />
+        </div>
+        <div class="auth-error" id="reset-error"></div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button class="btn btn-ghost" id="reset-cancel">Cancel</button>
+          <button class="btn btn-primary" id="reset-submit">Send reset link</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Chat screen -->
+  <template id="tpl-chat">
+    <div class="app-shell">
+      <header class="app-header">
+        <img class="avatar" id="peer-avatar" src="" alt="" />
+        <div>
+          <div class="title" id="peer-name">DUO//LINK</div>
+          <div class="subtitle"><span class="status-dot" id="status-dot"></span> <span id="status-text">offline</span></div>
+        </div>
+        <div class="actions">
+          <button class="icon-btn" id="settings-btn" aria-label="Settings">⚙</button>
+        </div>
+      </header>
+      <div class="load-more"><button id="load-more-btn" hidden>Load older</button></div>
+      <div class="messages" id="messages"></div>
+      <div class="typing" id="typing"></div>
+      <div class="composer">
+        <button class="attach-btn" id="attach-btn" aria-label="Attach file">📎</button>
+        <button class="attach-btn" id="voice-btn" aria-label="Voice message">🎙</button>
+        <textarea id="composer-input" rows="1" placeholder="Message..."></textarea>
+        <button class="btn-send" id="send-btn" aria-label="Send">➤</button>
+      </div>
+      <input type="file" id="file-input" accept="image/*,application/*,audio/*" hidden />
+    </div>
+  </template>
+
+  <!-- Settings modal -->
+  <template id="tpl-settings">
+    <div class="modal-backdrop" id="settings-backdrop">
+      <div class="modal">
+        <h3>Settings</h3>
+        <div class="settings-row"><div class="label">Account</div><div class="value" id="settings-email"></div></div>
+        <div class="settings-row"><div class="label">Display name</div><div class="value" id="settings-name"></div></div>
+        <div class="settings-row"><button class="btn btn-ghost" id="settings-reset-pw">Reset password</button></div>
+        <div class="settings-row"><button class="btn btn-ghost" id="settings-logout">Log out</button></div>
+        <div style="margin-top:12px;text-align:right;"><button class="btn btn-ghost" id="settings-close">Close</button></div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Media viewer -->
+  <template id="tpl-viewer">
+    <div class="media-viewer" id="media-viewer">
+      <div class="bar">
+        <button class="icon-btn" id="viewer-close" aria-label="Close">✕</button>
+        <span id="viewer-title"></span>
+        <button class="icon-btn" id="viewer-download" aria-label="Download">⬇</button>
+      </div>
+      <div class="content" id="viewer-content"></div>
+      <div class="meta" id="viewer-meta"></div>
+    </div>
+  </template>
+
+  <!-- Voice recording modal -->
+  <template id="tpl-voice">
+    <div class="modal-backdrop" id="voice-backdrop">
+      <div class="modal">
+        <h3>Voice message</h3>
+        <div id="voice-status" style="margin:12px 0;color:var(--text-2);">Ready to record</div>
+        <div class="recording" id="voice-recording" hidden>
+          <span class="dot"></span><span id="voice-timer">0:00</span>
+        </div>
+        <div id="voice-preview" hidden>
+          <audio controls id="voice-audio"></audio>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+          <button class="btn btn-ghost" id="voice-start">Record</button>
+          <button class="btn btn-ghost" id="voice-stop" hidden>Stop</button>
+          <button class="btn btn-ghost" id="voice-discard" hidden>Discard</button>
+          <button class="btn btn-primary" id="voice-send" hidden>Send</button>
+          <button class="btn btn-ghost" id="voice-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
